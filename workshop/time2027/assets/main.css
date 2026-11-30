@@ -84,6 +84,8 @@ h1, h2, h3 { line-height: 1.25; letter-spacing: -0.01em; }
 .content h3 { margin: 0 0 4px; color: var(--ocean-800); font-size: 20px; font-weight: 700; }
 
 p { margin: 0 0 16px; }
+/* body text: justified, matching previous editions */
+.content p, .content li { text-align: justify; }
 
 pre {
     margin: 0 0 16px;
@@ -355,7 +357,7 @@ th, td { padding: 12px 14px; border-bottom: 1px solid var(--line); text-align: l
 thead th { background: var(--ocean-50); color: var(--ocean-800); font-size: 14px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; border-bottom: 2px solid var(--ocean-600); }
 .topic-table td:first-child { width: 32%; font-weight: 700; color: var(--ocean-800); }
 .topic-table ul { margin: 0; padding-left: 18px; }
-.topic-table li { margin: 2px 0; }
+.topic-table li { margin: 2px 0; text-align: left; }
 
 .schedule td.time { width: 104px; white-space: nowrap; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ocean-800); }
 .schedule td.chair { width: 180px; color: var(--muted); font-size: 15px; }
