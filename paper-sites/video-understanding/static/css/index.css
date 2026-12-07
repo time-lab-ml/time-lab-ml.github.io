@@ -1720,3 +1720,134 @@ a:focus {
     font-size: 2rem !important;
   }
 }
+
+/* Layered narrative (TL;DR, fold-outs, resources) --------------------- */
+
+.publication-header .publication-venue {
+  color: var(--primary-color);
+  margin-bottom: 0.25rem;
+}
+
+.tldr {
+  max-width: 860px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.tldr p {
+  color: var(--text-primary);
+  font-size: 1.3rem;
+  line-height: 1.7;
+}
+
+#see-it .section-kicker {
+  text-align: center;
+}
+
+.more-detail {
+  margin: 1.25rem auto 0;
+}
+
+.more-detail > summary {
+  width: fit-content;
+  margin: 0 auto 1.25rem;
+  cursor: pointer;
+  color: var(--primary-color);
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+
+.more-detail > summary:hover {
+  color: var(--primary-hover);
+}
+
+.more-detail.is-abstract {
+  margin-top: 2rem;
+}
+
+.key-points.is-chain .key-point {
+  position: relative;
+}
+
+.key-points.is-chain .key-point:not(:last-child)::after {
+  content: "\2192";
+  position: absolute;
+  top: 50%;
+  right: -1rem;
+  width: 1rem;
+  transform: translateY(-50%);
+  color: var(--accent-color);
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 1;
+  text-align: center;
+}
+
+.idea-caveat {
+  margin: 2rem auto 0;
+  font-size: 0.98rem;
+}
+
+/* The explorer rows no longer print the raw sub-variable codes. */
+.code-row {
+  grid-template-columns: 7.5rem minmax(80px, 1fr) 2.4rem;
+}
+
+.resource-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.resource {
+  display: flex;
+  gap: 0.85rem;
+  align-items: flex-start;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  background: var(--background-primary);
+  box-shadow: var(--shadow-md);
+  padding: 1.1rem 1.25rem;
+  color: var(--text-primary);
+}
+
+.resource .icon {
+  color: var(--primary-color);
+  margin-top: 0.15rem;
+}
+
+.resource p {
+  margin: 0.2rem 0 0;
+  color: var(--text-secondary);
+  font-size: 0.94rem;
+  line-height: 1.55;
+}
+
+a.resource:hover {
+  border-color: var(--primary-color);
+}
+
+@media screen and (max-width: 768px) {
+  .tldr p {
+    font-size: 1.12rem;
+  }
+
+  .code-row {
+    grid-template-columns: 6.5rem minmax(0, 1fr) 2.2rem;
+  }
+
+  .resource-row {
+    grid-template-columns: 1fr;
+  }
+
+  .key-points.is-chain .key-point:not(:last-child)::after {
+    content: "\2193";
+    top: auto;
+    right: 50%;
+    bottom: -1rem;
+    height: 1rem;
+    line-height: 1rem;
+    transform: translateX(50%);
+  }
+}

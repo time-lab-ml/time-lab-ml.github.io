@@ -133,7 +133,7 @@ const taxonomyDatasets = [
     {
         id: 'kth', name: 'KTH actions', year: 2004, scale: '2.4K clips', view: 'Third-person',
         codes: { motion: 'H/-/-/-/-', temporal: 'S/Lo', comp: '-/-', rel: '-/-/-', mm: '-/-/-' },
-        note: 'Six staged actions, fixed camera, uniform background. High body-motion magnitude is the only structure present, so global spatiotemporal templates suffice.',
+        note: 'Six staged actions, fixed camera, uniform background. Large body motion is the only challenge, so global spatiotemporal patterns are enough.',
         arch: 'Handcrafted descriptors, later two-stream and 3D CNNs (retrospective).'
     },
     {
@@ -145,31 +145,31 @@ const taxonomyDatasets = [
     {
         id: 'ucf101', name: 'UCF101', year: 2012, scale: '13K clips', view: 'Third-person',
         codes: { motion: 'H/-/-/+/+', temporal: 'S/Lo', comp: '+/-', rel: 'c/-/c', mm: '-/-/-' },
-        note: 'Structurally almost a twin of HMDB51 one year later, but with higher motion magnitude from its sports classes. The two were used interchangeably for years, which the identical codes on four of five axes explain.',
+        note: 'Very similar to HMDB51 one year later, but with larger motion from its sports classes. The two score the same on four of the five dimensions, which is why they were used side by side for years.',
         arch: '3D CNNs and TSN, both first reported on it.'
     },
     {
         id: 'ssv2', name: 'Something-Something V2', year: 2018, scale: '221K clips', view: 'Third-person',
         codes: { motion: 'L/+/+/-/+', temporal: 'S/In', comp: '-/-', rel: 't/t/-', mm: '-/-/-' },
-        note: 'Deliberately appearance-agnostic: labels are object-agnostic templates, so recognition needs fine-grained, object-centric motion and task-critical object-object relations. Low motion magnitude, high structural demand.',
+        note: 'Labels are templates that do not name the object, so appearance alone is not enough: recognition needs fine-grained, object-centric motion and object-object relations. The motion is small, but the temporal reasoning required is high.',
         arch: 'TRN, then video transformers.'
     },
     {
         id: 'ek100', name: 'EPIC-KITCHENS-100', year: 2020, scale: '90K clips', view: 'Egocentric',
         codes: { motion: 'L/+/+/+/-', temporal: 'S/In', comp: '+/++', rel: 't/c/-', mm: 'D/v/g' },
-        note: 'Egocentric hand-object interaction with prominent procedural hierarchy and dense, verified narration alignment. The first anchor where compositional and multimodal structure both become load-bearing.',
+        note: 'Egocentric hand-object interaction with prominent procedural hierarchy and dense, verified narration alignment. The first dataset here where both compositional structure and multimodal supervision matter.',
         arch: 'TSN/TSM, transformers, video-language models.'
     },
     {
         id: 'ego4d', name: 'Ego4D', year: 2022, scale: '3.7K hours', view: 'Egocentric',
         codes: { motion: 'L/+/+/+/-', temporal: 'L/Lr', comp: '+/++', rel: 't/c/t', mm: 'D/v/d' },
-        note: 'Long-horizon egocentric video with dense multi-task annotation: the only anchor that is maximal on temporal horizon, relational structure, and multimodal grounding at the same time.',
+        note: 'Long-horizon egocentric video with dense multi-task annotation: the only dataset here that scores highest on temporal span, relational interactions and multimodal richness at the same time.',
         arch: 'Transformers, video-language and foundation models.'
     }
 ];
 
 // Scoring: every sub-variable of Table 2 contributes a fixed weight; each axis
-// is normalised to 0-4. The weights are the only interpretive step and are
+// is normalized to 0-4. The weights are the only interpretive step and are
 // stated on the page next to the chart.
 const codeWeights = {
     magnitude: { L: 0, M: 0.5, H: 1 },
@@ -270,11 +270,11 @@ function renderRadar(container, dataset) {
 }
 
 const codeSlots = [
-    { key: 'motion', axis: 'Motion', legend: 'magnitude / fine-grained / object-centric / camera or ego / viewpoint' },
-    { key: 'temporal', axis: 'Temporal', legend: 'duration class / effective reasoning horizon' },
-    { key: 'comp', axis: 'Compositional', legend: 'semantic hierarchy / procedural hierarchy' },
-    { key: 'rel', axis: 'Relational', legend: 'human-object / object-object / social or multi-agent' },
-    { key: 'mm', axis: 'Multimodal', legend: 'temporal alignment / pairing quality / grounding density' }
+    { key: 'motion', axis: 'Motion', legend: 'How large, fine-grained and object-centric the motion is, plus camera and viewpoint change' },
+    { key: 'temporal', axis: 'Temporal', legend: 'How long the videos are and how far a model has to reason across time' },
+    { key: 'comp', axis: 'Compositional', legend: 'Label hierarchies and activities made of ordered sub-steps' },
+    { key: 'rel', axis: 'Relational', legend: 'Human-object, object-object and multi-agent interactions' },
+    { key: 'mm', axis: 'Multimodal', legend: 'How tightly language or other modalities are aligned and grounded to the video' }
 ];
 
 function renderDatasetDetail(dataset) {
@@ -298,7 +298,6 @@ function renderDatasetDetail(dataset) {
         row.className = 'code-row';
         row.innerHTML = `
           <span class="code-axis">${slot.axis}</span>
-          <code class="code-value">${dataset.codes[slot.key]}</code>
           <span class="code-bar"><span style="width:${(scores[i] / 4) * 100}%"></span></span>
           <span class="code-score">${scores[i].toFixed(1)}</span>
           <span class="code-legend">${slot.legend}</span>`;
@@ -399,16 +398,16 @@ const timelineFamilies = [
 // Benchmark rows cycle through five lanes in year order, so no two labels
 // that are close on the axis ever share a lane.
 const timelineBenchmarks = [
-    { name: 'KTH', year: 2004, row: 0, families: ['2s', '3d'], type: 'R', note: 'Staged actions, high motion magnitude only. The listed families postdate it by a decade: the association is retrospective, not causal.' },
+    { name: 'KTH', year: 2004, row: 0, families: ['2s', '3d'], type: 'R', note: 'Staged actions with large body motion. The listed families postdate it by a decade: the association is retrospective, not causal.' },
     { name: 'UCF101', year: 2012, row: 1, families: ['3d', 'tsn'], type: 'I', note: 'In-the-wild appearance diversity with contextual relations. Two-stream and 3D convolution were introduced or first reported on it.' },
-    { name: 'Sports-1M', year: 2014, row: 2, families: ['fusion', '3d'], type: 'I', note: 'Scale first becomes the design pressure: temporal fusion over 2D CNNs, then 3D convolution.' },
-    { name: 'NTU RGB+D 60', year: 2016, row: 3, families: ['stgcn'], type: 'I', note: 'Hardware-paired skeleton streams (coded D/v/-) motivate graph convolution over joints rather than pixels.' },
+    { name: 'Sports-1M', year: 2014, row: 2, families: ['fusion', '3d'], type: 'I', note: 'Scale becomes the main challenge: temporal fusion over 2D CNNs, then 3D convolution.' },
+    { name: 'NTU RGB+D 60', year: 2016, row: 3, families: ['stgcn'], type: 'I', note: 'Hardware-paired skeleton streams motivate graph convolution over joints rather than pixels.' },
     { name: 'Kinetics-400', year: 2017, row: 4, families: ['3d', 'trf'], type: 'I', note: 'I3D was introduced here; the benchmark then becomes the default pretraining corpus for every later family.' },
-    { name: 'Something-Something V2', year: 2018, row: 0, families: ['trn', 'trf'], type: 'I', note: 'Object-centric motion and task-critical object-object relations make appearance priors useless. TRN introduced here.' },
+    { name: 'Something-Something V2', year: 2018, row: 0, families: ['trn', 'trf'], type: 'I', note: 'Object-centric motion and object-object relations mean appearance alone is not enough. TRN introduced here.' },
     { name: 'AVA', year: 2018, row: 1, families: ['3d', 'det', 'trf'], type: 'I', note: 'Concurrent actions by multiple actors force detection plus spatiotemporal reasoning in one model.' },
     { name: 'EPIC-KITCHENS-100', year: 2020, row: 2, families: ['tsn', 'trf', 'vlm'], type: 'E', note: 'Egocentric hand-object interaction with segment-level narration: the transition point toward interaction- and language-aware models.' },
     { name: 'WebVid-2M/10M', year: 2021, row: 3, families: ['vlm'], type: 'I', note: 'Weakly paired video-text at scale. Video-language pretraining is first reported on it.' },
-    { name: 'Ego4D', year: 2022, row: 4, families: ['trf', 'vlm'], type: 'E', note: 'Long-horizon, densely grounded egocentric video: the current pressure toward video foundation models.' }
+    { name: 'Ego4D', year: 2022, row: 4, families: ['trf', 'vlm'], type: 'E', note: 'Long-horizon, densely grounded egocentric video: a current driver toward video foundation models.' }
 ];
 
 const associationClass = { I: 'is-introduced', E: 'is-evaluated', R: 'is-retrospective' };
@@ -492,7 +491,7 @@ function setupTimeline() {
             const families = bench.families
                 .map(id => timelineFamilies.find(family => family.id === id).label)
                 .join(', ');
-            const typeText = { I: 'Introduced (I)', E: 'Commonly evaluated (E)', R: 'Retrospective (R) - not evidence of causation' }[bench.type];
+            const typeText = { I: 'Introduced (I)', E: 'Commonly evaluated (E)', R: 'Retrospective (R)' }[bench.type];
             detail.innerHTML = `<h4>${bench.name} <span>${bench.year}</span></h4>
               <p class="timeline-assoc"><span class="assoc-tag ${associationClass[bench.type]}">${typeText}</span> ${families}</p>
               <p>${bench.note}</p>`;
@@ -516,22 +515,22 @@ function setupTimeline() {
     if (initial) initial.show();
 }
 
-/* Matched comparisons, Table 8. Values reproduced unchanged. */
+/* Accuracy comparisons. Values as reported in the paper's Table 3. */
 
 const matchedCases = {
     case3: {
-        title: 'Case 3 - representation fixed, benchmark varies',
-        lead: 'V-JEPA 2, frozen encoder with an attentive probe: the representation is identical across all three benchmarks, so the differences are properties of what each benchmark requires.',
+        title: 'One model, three benchmarks',
+        lead: 'V-JEPA 2 with a frozen encoder: the learned representation is the same on all three benchmarks, so the differences come from what each benchmark requires.',
         rows: [
-            { label: 'Diving48', code: 'H/+/-/+/- · S/In · -/-/-', value: 90.2, tone: 'high' },
-            { label: 'Kinetics-400', code: 'H/-/-/+/+ · S/Lo · c/-/c', value: 87.3, tone: 'mid' },
-            { label: 'Something-Something V2', code: 'L/+/+/+/+ · S/In · t/t/-', value: 77.3, tone: 'low' }
+            { label: 'Diving48', code: 'large, fine-grained body motion', value: 90.2, tone: 'high' },
+            { label: 'Kinetics-400', code: 'large motion, scene context helps', value: 87.3, tone: 'mid' },
+            { label: 'Something-Something V2', code: 'subtle, object-centric motion and relations', value: 77.3, tone: 'low' }
         ],
-        takeaway: 'The benchmark with the <strong>highest</strong> motion magnitude is the easiest, and the one with the <strong>lowest</strong> is the hardest. Difficulty tracks object-centric and relational structure, not motion magnitude. Residual confound: frame and view counts differ per benchmark (32 frames / 4x3 on Diving48, 16 / 8x3 on K400, 16 / 2x3 on SSv2).'
+        takeaway: 'The benchmark with the <strong>largest</strong> motion is the easiest, and the one with the <strong>smallest</strong> is the hardest. Difficulty follows object-centric and relational structure, not how much things move. (Evaluation settings differ slightly per benchmark.)'
     },
     case1: {
-        title: 'Case 1 - benchmark pair fixed, architecture and pretraining vary',
-        lead: 'Six models, each reporting Kinetics-400 and Something-Something V2 in a single publication. K400 accuracy climbs 6.3 points as pretraining moves from supervised ImageNet-21k to large-scale self-supervision.',
+        title: 'Six models, the same two benchmarks',
+        lead: 'Six models that each report both Kinetics-400 and Something-Something V2. Kinetics-400 accuracy climbs 6.3 points as pretraining moves from supervised ImageNet-21k to large-scale self-supervision.',
         pairs: [
             { label: 'Motionformer', pre: 'IN-21k (+K400)', a: 81.1, b: 68.1 },
             { label: 'Swin', pre: 'IN-21k', a: 84.9, b: 69.6 },
@@ -540,7 +539,7 @@ const matchedCases = {
             { label: 'VideoMAE', pre: 'SSL target set', a: 87.4, b: 75.4 },
             { label: 'V-JEPA 2', pre: 'SSL VideoMix22M', a: 87.3, b: 77.3 }
         ],
-        takeaway: 'The K400 - SSv2 gap never closes: 13.0, 15.3, 12.8, 12.0, 12.0, 10.0 points. A gap that survives supervised transformers, masked autoencoders and joint-embedding encoders alike is more plausibly a property of what the two benchmarks require than of any architectural family.'
+        takeaway: 'The gap between the two benchmarks <strong>never closes</strong>: it stays between 10 and 15 points for every model. A gap that survives supervised transformers, masked autoencoders and joint-embedding encoders alike says more about what the two benchmarks require than about any one architecture.'
     }
 };
 

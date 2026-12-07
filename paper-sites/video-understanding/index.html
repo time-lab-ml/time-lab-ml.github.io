@@ -5,21 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <meta name="title" content="A Dataset-Centric Survey of Video Understanding: Benchmark Characteristics, Architectural Evolution, and Future Directions">
-  <meta name="description" content="A dataset-centric survey explaining how video datasets shape inductive biases and architectural design choices in video understanding models.">
-  <meta name="keywords" content="video understanding, datasets, architectures, transformers, multimodal learning, temporal modeling, spatiotemporal representation, inductive bias">
+  <meta name="description" content="Accepted at Artificial Intelligence Review. A dataset-centric survey of video understanding: how benchmark characteristics set the learning requirements that video architectures evolved to meet.">
+  <meta name="keywords" content="video understanding, benchmark datasets, dataset-centric analysis, spatiotemporal learning, multimodal learning, foundation models">
   <meta name="author" content="Lei Wang, Syuan-Hao Li, Piotr Koniusz, Yongsheng Gao">
   <meta name="robots" content="index, follow">
   <meta name="language" content="English">
 
   <meta property="og:type" content="article">
   <meta property="og:title" content="A Dataset-Centric Survey of Video Understanding: Benchmark Characteristics, Architectural Evolution, and Future Directions">
-  <meta property="og:description" content="A dataset-centric perspective on how dataset structure shapes video model design and representational bias.">
+  <meta property="og:description" content="Same model, same video: change the pretraining dataset and it looks at different things. A dataset-centric survey of video understanding, accepted at Artificial Intelligence Review.">
   <meta property="og:image" content="static/images/ar_2-rev_first_fig.jpg">
-  <meta property="og:image:alt" content="Dataset-induced representational biases in video understanding models">
+  <meta property="og:image:alt" content="Attention maps of the same MotionFormer pretrained on three different benchmark datasets">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Video Understanding by Design">
-  <meta name="twitter:description" content="How datasets shape video models through structure, inductive bias, and architectural pressure.">
+  <meta name="twitter:title" content="A Dataset-Centric Survey of Video Understanding">
+  <meta name="twitter:description" content="Same model, same video: change the pretraining dataset and it looks at different things.">
   <meta name="twitter:image" content="static/images/ar_2-rev_first_fig.jpg">
 
   <meta name="citation_title" content="A Dataset-Centric Survey of Video Understanding: Benchmark Characteristics, Architectural Evolution, and Future Directions">
@@ -27,6 +27,8 @@
   <meta name="citation_author" content="Li, Syuan-Hao">
   <meta name="citation_author" content="Koniusz, Piotr">
   <meta name="citation_author" content="Gao, Yongsheng">
+  <meta name="citation_journal_title" content="Artificial Intelligence Review">
+  <meta name="citation_arxiv_id" content="2509.09151">
 
   <meta name="theme-color" content="#176b73">
   <title>A Dataset-Centric Survey of Video Understanding: Benchmark Characteristics, Architectural Evolution, and Future Directions</title>
@@ -60,15 +62,16 @@
     "@context": "https://schema.org",
     "@type": "ScholarlyArticle",
     "headline": "A Dataset-Centric Survey of Video Understanding: Benchmark Characteristics, Architectural Evolution, and Future Directions",
-    "description": "A dataset-centric survey explaining how dataset structure shapes inductive biases and architectural design in video understanding.",
+    "description": "A dataset-centric survey relating benchmark characteristics, learning requirements, and architectural evolution in video understanding.",
+    "isPartOf": {"@type": "Periodical", "name": "Artificial Intelligence Review"},
     "author": [
       {"@type": "Person", "name": "Lei Wang", "url": "https://leiwangr.github.io/", "affiliation": {"@type": "Organization", "name": "Griffith University"}},
       {"@type": "Person", "name": "Syuan-Hao Li", "url": "https://hibana2077.com/", "affiliation": {"@type": "Organization", "name": "Griffith University"}},
       {"@type": "Person", "name": "Piotr Koniusz", "url": "https://www.koniusz.com/", "affiliation": {"@type": "Organization", "name": "University of New South Wales"}},
       {"@type": "Person", "name": "Yongsheng Gao", "url": "https://experts.griffith.edu.au/19112-yongsheng-gao", "affiliation": {"@type": "Organization", "name": "Griffith University"}}
     ],
-    "keywords": ["video understanding", "datasets", "architectures", "temporal modeling", "inductive bias"],
-    "abstract": "Research in video understanding has advanced rapidly, driven by increasingly diverse datasets and more powerful model architectures. This survey argues that the evolution of video understanding is fundamentally shaped by dataset structure, connecting dataset properties, inductive biases, and architectural design.",
+    "keywords": ["video understanding", "benchmark datasets", "dataset-centric analysis", "spatiotemporal learning", "multimodal learning", "foundation models"],
+    "abstract": "Video understanding has evolved rapidly over the past two decades, driven by increasingly diverse benchmarks, advances in learning paradigms, and more powerful model architectures. This survey presents a dataset-centric perspective that systematically examines the relationships between benchmark characteristics, learning requirements, representational biases, and architectural development.",
     "isAccessibleForFree": true
   }
   </script>
@@ -91,6 +94,7 @@
   </dialog>
 
   <main id="main-content">
+    <!-- 3 seconds: title + teaser -->
     <section class="hero publication-header">
       <div class="hero-body">
         <div class="container is-max-desktop">
@@ -105,26 +109,41 @@
                 <span class="author-block"><a href="https://leiwangr.github.io/" target="_blank" rel="noopener">Lei Wang</a><sup>1</sup></span>
                 <span class="author-block"><a href="https://hibana2077.com/" target="_blank" rel="noopener">Syuan-Hao Li</a><sup>1</sup></span>
                 <span class="author-block"><a href="https://www.koniusz.com/" target="_blank" rel="noopener">Piotr Koniusz</a><sup>2</sup></span>
-                <span class="author-block"><a href="https://experts.griffith.edu.au/19112-yongsheng-gao" target="_blank" rel="noopener">Yongsheng Gao</a><sup>1</sup></span>
+                <span class="author-block"><a href="https://experts.griffith.edu.au/19112-yongsheng-gao" target="_blank" rel="noopener">Yongsheng Gao</a><sup>1,*</sup></span>
               </div>
 
               <div class="is-size-5 publication-authors">
                 <span class="author-block"><sup>1</sup>Griffith University</span>
                 <span class="author-block"><sup>2</sup>University of New South Wales</span>
+                <span class="author-block"><sup>*</sup>Corresponding author</span>
               </div>
+
+              <div class="publication-venue">Accepted at <em>Artificial Intelligence Review</em></div>
 
               <div class="column has-text-centered">
                 <div class="publication-links">
-                  <!-- <span class="link-block">
-                    <a href="https://arxiv.org/pdf/2509.09151" target="_blank" rel="noopener" class="external-link button is-normal is-rounded is-dark">
+                  <span class="link-block">
+                    <a href="https://arxiv.org/abs/2509.09151" target="_blank" rel="noopener" class="external-link button is-normal is-rounded is-dark">
                       <span class="icon"><i class="ai ai-arxiv"></i></span>
-                      <span>Paper</span>
+                      <span>arXiv</span>
                     </a>
-                  </span> -->
+                  </span>
+                  <span class="link-block">
+                    <a href="#see-it" class="external-link button is-normal is-rounded is-dark">
+                      <span class="icon"><i class="fas fa-play"></i></span>
+                      <span>See the Demo</span>
+                    </a>
+                  </span>
                   <span class="link-block">
                     <a href="static/coding_files.zip" download class="external-link button is-normal is-rounded is-dark">
                       <span class="icon"><i class="fas fa-table"></i></span>
                       <span>Coding Sheet</span>
+                    </a>
+                  </span>
+                  <span class="link-block">
+                    <a href="#bibtex" class="external-link button is-normal is-rounded is-dark">
+                      <span class="icon"><i class="fas fa-quote-right"></i></span>
+                      <span>Cite</span>
                     </a>
                   </span>
                 </div>
@@ -141,14 +160,14 @@
           <img
             class="teaser-image"
             src="static/images/ar_2-rev_first_fig.jpg"
-            alt="Dataset-induced representational biases across pretraining datasets"
+            alt="Attention maps of the same MotionFormer on the same cutting video after pretraining on Kinetics-600, Something-Something V2 and EPIC-KITCHENS-100: it attends to scene context, knife motion, and the hand-knife interaction respectively"
             loading="eager"
           >
           <h2 class="subtitle has-text-centered">
-            The same MotionFormer architecture develops different attention
-            patterns when pretrained on datasets with different structures:
-            context-heavy scenes, motion-centric transformations, and
-            hand-object interactions.
+            <strong>Same model. Same video. Only the pretraining dataset changed.</strong><br>
+            Kinetics-600 looks at the scene, Something-Something V2 follows
+            the motion, and EPIC-KITCHENS-100 focuses on the hand-object
+            interaction.
           </h2>
           <p class="dataset-attribution has-text-centered">
             The showcased videos are from
@@ -158,164 +177,35 @@
       </div>
     </section>
 
-    <section class="section hero is-light" id="abstract">
+    <!-- 30 seconds: TL;DR -->
+    <section class="section hero is-light" id="tldr">
       <div class="container is-max-desktop">
-        <div class="columns is-centered has-text-centered">
-          <div class="column is-four-fifths">
-            <h2 class="title is-3">Abstract</h2>
-            <div class="content has-text-justified">
-              <p>
-                Research in video understanding has advanced rapidly, driven by
-                increasingly diverse datasets and more powerful model
-                architectures. While existing surveys often organize progress by
-                tasks, benchmarks, or model families, they provide limited
-                insight into why particular architectures emerged and succeeded.
-              </p>
-              <p>
-                This survey adopts a dataset-centric perspective: dataset
-                structure shapes model design. Motion complexity, temporal span,
-                compositional hierarchy, multi-agent interaction, and multimodal
-                richness impose distinct learning challenges. These pressures
-                naturally give rise to inductive biases for viewpoint
-                robustness, temporal ordering, long-range dependency modeling,
-                relational reasoning, and cross-modal alignment.
-              </p>
-            </div>
-
-            <div class="key-points">
-              <div class="key-point">
-                <h3>Dataset Properties</h3>
-                <p>Motion, duration, interaction, composition, and modality define the learning signal.</p>
-              </div>
-              <div class="key-point">
-                <h3>Inductive Biases</h3>
-                <p>Models favor different invariances and evidence patterns depending on the data regime.</p>
-              </div>
-              <div class="key-point">
-                <h3>Architectural Response</h3>
-                <p>Model families can be understood as responses to evolving dataset requirements.</p>
-              </div>
-            </div>
-          </div>
+        <div class="tldr">
+          <span class="act-label">TL;DR</span>
+          <p>
+            What a video model learns to look at depends on the dataset it was
+            trained on. We use that observation to explain two decades of
+            video understanding: <strong>benchmarks define what a model has to learn,
+            and architectures evolved to meet it</strong>. Earlier surveys list
+            the tasks and the models; this one explains how the datasets
+            connect them.
+          </p>
         </div>
       </div>
     </section>
 
-    <section class="section" id="taxonomy">
+    <!-- 2 minutes: results first -->
+    <section class="section" id="see-it">
       <div class="container is-max-widescreen">
-        <span class="act-label has-text-centered" style="text-align:center">Act 1 &mdash; The framework</span>
-        <h2 class="title is-3 has-text-centered">Five-Dimension Taxonomy Explorer</h2>
+        <span class="act-label has-text-centered" style="text-align:center">1 &mdash; See it</span>
+        <h2 class="title is-3 has-text-centered">One Architecture, Different Datasets, Different Focus</h2>
         <p class="section-note has-text-centered">
-          Every benchmark is decomposed into five structural dimensions, each
-          coded from its own sub-variables under a fixed rubric. Pick an anchor
-          benchmark to see where it lands.
+          Each row keeps the architecture and the input video fixed and changes
+          only the pretraining dataset. Brighter regions are where the model
+          attends. Watch what each version follows.
         </p>
 
-        <div class="chip-bar" id="taxonomy-chips" role="group" aria-label="Anchor datasets"></div>
-
-        <div class="explorer-grid">
-          <div class="radar-panel">
-            <div id="taxonomy-radar"></div>
-            <p class="radar-scale-note">
-              Each axis sums its sub-variables, normalised to 0&ndash;4. The
-              codes are reproduced verbatim from the survey&rsquo;s coding;
-              only the weighting into a scalar is ours.
-            </p>
-          </div>
-
-          <div>
-            <h3 class="dataset-name" id="taxonomy-name"></h3>
-            <div class="meta-row" id="taxonomy-meta"></div>
-            <div id="taxonomy-codes"></div>
-            <div class="dataset-note" id="taxonomy-note"></div>
-          </div>
-        </div>
-
-        <h3 class="section-kicker">What the structure looks like in the raw data</h3>
-        <div class="figure-grid is-thirds">
-          <figure class="figure-card">
-            <img src="static/images/paper/fig2_motion.jpg" alt="UCF101 skateboarding frames above four Diving48 dive categories that differ only in rotation and posture" loading="lazy">
-            <div class="figure-copy">
-              <span class="figure-tag">Motion</span>
-              <h3>Magnitude vs. fine-grained dependence</h3>
-              <p>UCF101 is recognisable from global spatiotemporal patterns. Diving48 categories differ only in body rotation, posture and execution order.</p>
-            </div>
-          </figure>
-          <figure class="figure-card">
-            <img src="static/images/paper/fig4b_ek100.jpg" alt="EPIC-KITCHENS-100 egocentric frames showing continuous hand-object interaction" loading="lazy">
-            <div class="figure-copy">
-              <span class="figure-tag">Relational</span>
-              <h3>Egocentric hand-object interaction</h3>
-              <p>EPIC-KITCHENS-100: a moving first-person camera and continuous manipulation make human-object relations task-critical.</p>
-            </div>
-          </figure>
-          <figure class="figure-card">
-            <img src="static/images/paper/fig4c_charadesego.jpg" alt="Charades-Ego paired third-person and egocentric clips of everyday activities" loading="lazy">
-            <div class="figure-copy">
-              <span class="figure-tag">Viewpoint</span>
-              <h3>Paired ego / third-person</h3>
-              <p>Charades-Ego records the same overlapping everyday actions from both viewpoints, making viewpoint variability an explicit variable.</p>
-            </div>
-          </figure>
-          <figure class="figure-card is-strip">
-            <img src="static/images/paper/fig3a_semantic.jpg" alt="Kinetics-400 label taxonomy tree grouping dribbling, dunking and shooting under ball sports" loading="lazy">
-            <div class="figure-copy">
-              <span class="figure-tag">Compositional</span>
-              <h3>Semantic hierarchy</h3>
-              <p>Kinetics-400 organises labels taxonomically. The hierarchy structures the label space, not the timeline.</p>
-            </div>
-          </figure>
-          <figure class="figure-card is-strip">
-            <img src="static/images/paper/fig3b_procedural.jpg" alt="Breakfast dataset sequence: take bowl, pour cereals, pour milk, stir cereals" loading="lazy">
-            <div class="figure-copy">
-              <span class="figure-tag">Compositional</span>
-              <h3>Procedural hierarchy</h3>
-              <p>Breakfast decomposes one activity into ordered sub-actions. This one introduces temporal dependencies between constituents.</p>
-            </div>
-          </figure>
-          <figure class="figure-card is-strip">
-            <img src="static/images/paper/fig4a_mpii.jpg" alt="MPII Cooking 2 third-person static camera frames of a cooking procedure" loading="lazy">
-            <div class="figure-copy">
-              <span class="figure-tag">Temporal</span>
-              <h3>Long procedural span</h3>
-              <p>MPII Cooking 2 holds the camera still and lets the activity run long, isolating temporal span from viewpoint change.</p>
-            </div>
-          </figure>
-        </div>
-
-        <h3 class="section-kicker">The hook</h3>
-        <div class="takeaway-box">
-          WebVid-10M and Ego4D are both &ldquo;video + text&rdquo;. WebVid is
-          coded <code>C/w/s</code>: coarse alignment, weak pairing, sparse
-          grounding. Ego4D is coded <code>D/v/d</code>: dense alignment,
-          verified pairing, dense grounding. Ten million weakly captioned clips
-          score <strong>1.3&nbsp;/&nbsp;4</strong> on the multimodal axis;
-          Ego4D scores <strong>4.0</strong>. Modality availability is not
-          multimodal structure &mdash; which is exactly why a single
-          &ldquo;multimodal&rdquo; label cannot predict what a model has to learn.
-        </div>
-      </div>
-    </section>
-
-    <section class="section hero is-light">
-      <div class="container is-max-desktop">
-        <span class="act-label has-text-centered" style="text-align:center">Act 2 &mdash; The qualitative evidence</span>
-        <h2 class="title is-3 has-text-centered">Structure Leaves a Trace in Attention</h2>
-        <p class="section-note has-text-centered" style="margin-bottom:0">
-          If dataset structure really is the driver, then holding the
-          architecture fixed and changing only the pretraining corpus should
-          change what the model looks at. It does. The attention maps below are
-          from identical architectures that differ only in the dataset they were
-          pretrained on.
-        </p>
-      </div>
-    </section>
-
-    <section class="section" id="motionformer-focus">
-      <div class="container is-max-widescreen">
-        <h2 class="title is-3 has-text-centered">MotionFormer</h2>
-
-        <h3 class="section-kicker">Dataset-induced representational biases (final block)</h3>
+        <h3 class="section-kicker" id="motionformer-focus">MotionFormer</h3>
         <div class="bias-grid">
           <div class="gif-card is-source">
             <img src="static/images/gifs/original/write.gif" alt="Write video original sampled frames" loading="lazy">
@@ -349,16 +239,12 @@
           </div>
         </div>
 
-        <h3 class="section-kicker">Dataset-induced biases across network depth (pre-training on Something-Something V2)</h3>
-        <div class="block-grid" data-block-grid="motionformer-ssv2" data-video="write"></div>
-      </div>
-    </section>
+        <details class="more-detail">
+          <summary>How the pattern builds up across all 12 blocks (Something-Something V2)</summary>
+          <div class="block-grid" data-block-grid="motionformer-ssv2" data-video="write"></div>
+        </details>
 
-    <section class="section" id="timesformer-focus">
-      <div class="container is-max-widescreen">
-        <h2 class="title is-3 has-text-centered">TimeSformer</h2>
-
-        <h3 class="section-kicker">Dataset-induced representational biases (final block)</h3>
+        <h3 class="section-kicker" id="timesformer-focus">TimeSformer</h3>
         <div class="bias-grid">
           <div class="gif-card is-source">
             <img src="static/images/gifs/original/pour.gif" alt="Pour video original sampled frames" loading="lazy">
@@ -386,16 +272,19 @@
           </div>
         </div>
 
-        <h3 class="section-kicker">Dataset-induced biases across network depth (pre-training on Something-Something V2)</h3>
-        <div class="block-grid" data-block-grid="timesformer-ssv2" data-video="pour"></div>
+        <details class="more-detail">
+          <summary>How the pattern builds up across all 12 blocks (Something-Something V2)</summary>
+          <div class="block-grid" data-block-grid="timesformer-ssv2" data-video="pour"></div>
+        </details>
       </div>
     </section>
 
     <section class="section hero is-light" id="gif-playground">
       <div class="container is-max-widescreen">
-        <h2 class="title is-3 has-text-centered">Playground</h2>
+        <h2 class="title is-3 has-text-centered">Try It Yourself</h2>
         <p class="section-note has-text-centered">
-          Choose two model/pretrain/video groups. Every block is shown in order.
+          Pick any two model / pretraining-dataset pairs and a video, then
+          compare them block by block.
         </p>
 
         <div class="playground-controls" aria-label="Attention GIF comparison controls">
@@ -430,20 +319,164 @@
       </div>
     </section>
 
-    <section class="section" id="coevolution">
+    <section class="section" id="numbers">
       <div class="container is-max-widescreen">
-        <span class="act-label has-text-centered" style="text-align:center">Act 3 &mdash; The historical and quantitative evidence</span>
-        <h2 class="title is-3 has-text-centered">Benchmark &harr; Architecture Co-evolution</h2>
+        <span class="act-label has-text-centered" style="text-align:center">2 &mdash; Measure it</span>
+        <h2 class="title is-3 has-text-centered">The Same Pattern Shows Up in Accuracy</h2>
+        <p class="section-note has-text-centered">
+          How well a model scores depends on what the benchmark asks for, not
+          only on how strong the model is. Two views of the published numbers:
+        </p>
+
+        <div class="matched-tabs" id="matched-tabs" role="group" aria-label="Accuracy comparisons">
+          <button type="button" class="chip is-active" data-case="case3" aria-pressed="true">One model, three benchmarks</button>
+          <button type="button" class="chip" data-case="case1" aria-pressed="false">Six models, the same two benchmarks</button>
+        </div>
+
+        <div class="matched-panel" id="matched-chart"></div>
+      </div>
+    </section>
+
+    <!-- 5 minutes: the intuition -->
+    <section class="section hero is-light" id="idea">
+      <div class="container is-max-desktop">
+        <span class="act-label has-text-centered" style="text-align:center">3 &mdash; Explain it</span>
+        <h2 class="title is-3 has-text-centered">The Idea: Benchmarks Set the Learning Requirements</h2>
+        <p class="section-note has-text-centered">
+          We read datasets as descriptions of what a model must learn, rather
+          than only as evaluation resources. The whole survey follows one chain:
+        </p>
+
+        <div class="key-points is-chain">
+          <div class="key-point">
+            <h3>Benchmark characteristics</h3>
+            <p>What the videos and labels contain: how things move, how long they last, how they are structured.</p>
+          </div>
+          <div class="key-point">
+            <h3>Learning requirements</h3>
+            <p>What a model has to capture to succeed: motion, long-range order, relations, language alignment.</p>
+          </div>
+          <div class="key-point">
+            <h3>Architectural evolution</h3>
+            <p>The model families that became effective at meeting those requirements.</p>
+          </div>
+        </div>
+
+        <p class="section-note has-text-centered idea-caveat">
+          Datasets are not the only driver. Compute, optimization and
+          large-scale pretraining matter as well. Benchmarks define what has
+          to be learned; architectures supply better ways to learn it.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="taxonomy">
+      <div class="container is-max-widescreen">
+        <h2 class="title is-3 has-text-centered">Five Dimensions That Describe a Benchmark</h2>
+        <p class="section-note has-text-centered">
+          Motion complexity, temporal span, compositional structure, relational
+          interactions and multimodal richness. They coexist in one dataset
+          and together decide what it demands. Pick a benchmark to see how it
+          scores on each.
+        </p>
+
+        <div class="chip-bar" id="taxonomy-chips" role="group" aria-label="Anchor datasets"></div>
+
+        <div class="explorer-grid">
+          <div class="radar-panel">
+            <div id="taxonomy-radar"></div>
+            <p class="radar-scale-note">
+              Scores are a 0&ndash;4 summary of our annotations for each
+              dimension (see the coding sheet). Read them as qualitative indicators for comparing
+              datasets, not as exact measurements.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="dataset-name" id="taxonomy-name"></h3>
+            <div class="meta-row" id="taxonomy-meta"></div>
+            <div id="taxonomy-codes"></div>
+            <div class="dataset-note" id="taxonomy-note"></div>
+          </div>
+        </div>
+
+        <h3 class="section-kicker">What these dimensions look like in the raw data</h3>
+        <div class="figure-grid is-thirds">
+          <figure class="figure-card">
+            <img src="static/images/paper/fig2_motion.jpg" alt="UCF101 skateboarding frames above four Diving48 dive categories that differ only in rotation and posture" loading="lazy">
+            <div class="figure-copy">
+              <span class="figure-tag">Motion</span>
+              <h3>Large movements vs. subtle differences</h3>
+              <p>UCF101 actions are recognizable from global motion. Diving48 classes differ only in body rotation, posture and execution order.</p>
+            </div>
+          </figure>
+          <figure class="figure-card">
+            <img src="static/images/paper/fig4b_ek100.jpg" alt="EPIC-KITCHENS-100 egocentric frames showing continuous hand-object interaction" loading="lazy">
+            <div class="figure-copy">
+              <span class="figure-tag">Relational</span>
+              <h3>Egocentric hand-object interaction</h3>
+              <p>EPIC-KITCHENS-100: a moving first-person camera and continuous manipulation, where what matters is the hand and the object.</p>
+            </div>
+          </figure>
+          <figure class="figure-card">
+            <img src="static/images/paper/fig4c_charadesego.jpg" alt="Charades-Ego paired third-person and egocentric clips of everyday activities" loading="lazy">
+            <div class="figure-copy">
+              <span class="figure-tag">Viewpoint</span>
+              <h3>Paired first- and third-person views</h3>
+              <p>Charades-Ego records overlapping everyday actions from both viewpoints.</p>
+            </div>
+          </figure>
+          <figure class="figure-card is-strip">
+            <img src="static/images/paper/fig3a_semantic.jpg" alt="Kinetics-400 label taxonomy tree grouping dribbling, dunking and shooting under ball sports" loading="lazy">
+            <div class="figure-copy">
+              <span class="figure-tag">Compositional</span>
+              <h3>Semantic hierarchy</h3>
+              <p>Kinetics-400 groups related actions, such as dribbling, dunking and shooting, under broader concepts.</p>
+            </div>
+          </figure>
+          <figure class="figure-card is-strip">
+            <img src="static/images/paper/fig3b_procedural.jpg" alt="Breakfast dataset sequence: take bowl, pour cereals, pour milk, stir cereals" loading="lazy">
+            <div class="figure-copy">
+              <span class="figure-tag">Compositional</span>
+              <h3>Procedural hierarchy</h3>
+              <p>Breakfast breaks one activity into ordered sub-actions: take bowl, pour cereals, pour milk, stir.</p>
+            </div>
+          </figure>
+          <figure class="figure-card is-strip">
+            <img src="static/images/paper/fig4a_mpii.jpg" alt="MPII Cooking 2 third-person static camera frames of a cooking procedure" loading="lazy">
+            <div class="figure-copy">
+              <span class="figure-tag">Temporal</span>
+              <h3>Long procedural span</h3>
+              <p>MPII Cooking 2: a static third-person camera watching a long, structured cooking procedure.</p>
+            </div>
+          </figure>
+        </div>
+
+        <h3 class="section-kicker">Why a single label is not enough</h3>
+        <div class="takeaway-box">
+          WebVid-10M and Ego4D are both &ldquo;video + text&rdquo; datasets.
+          WebVid pairs each clip with a loosely matching web caption. Ego4D
+          provides dense narrations grounded in time. <strong>Having a text modality
+          is not the same as having well-aligned multimodal supervision</strong>, so the two
+          ask very different things of a model.
+        </div>
+      </div>
+    </section>
+
+    <section class="section hero is-light" id="coevolution">
+      <div class="container is-max-widescreen">
+        <span class="act-label has-text-centered" style="text-align:center">4 &mdash; Trace it</span>
+        <h2 class="title is-3 has-text-centered">Two Decades of Benchmarks and Architectures, Side by Side</h2>
         <p class="section-note has-text-centered">
           Datasets above the axis, architecture families below. Hover or tap a
-          benchmark to trace what it is associated with &mdash; and how that
-          association is supported.
+          benchmark to see which families it is associated with. These are
+          recurring associations, not claims of direct cause.
         </p>
 
         <div class="timeline-legend">
           <span><i class="legend-swatch is-introduced"></i> <strong>I</strong>&nbsp;&mdash; family introduced on this benchmark</span>
           <span><i class="legend-swatch is-evaluated"></i> <strong>E</strong>&nbsp;&mdash; commonly evaluated on it</span>
-          <span><i class="legend-swatch is-retrospective"></i> <strong>R</strong>&nbsp;&mdash; retrospective, <em>not</em> evidence of causation</span>
+          <span><i class="legend-swatch is-retrospective"></i> <strong>R</strong>&nbsp;&mdash; associated retrospectively</span>
         </div>
 
         <div class="timeline-scroll">
@@ -451,26 +484,88 @@
         </div>
 
         <div class="timeline-detail" id="timeline-detail"></div>
-
-        <h3 class="section-kicker">Not just a narrative: matched comparisons</h3>
-        <p class="section-note">
-          Reported accuracies aggregate publications that differ in pretraining
-          corpus, capacity and evaluation protocol, so they can only be read
-          descriptively. These two cases hold one group of factors roughly fixed
-          while another varies. They are associational, not controlled; the
-          residual confounds are stated.
-        </p>
-
-        <div class="matched-tabs" id="matched-tabs" role="group" aria-label="Matched comparison cases">
-          <button type="button" class="chip is-active" data-case="case3" aria-pressed="true">Case 3 &middot; motion magnitude does not order difficulty</button>
-          <button type="button" class="chip" data-case="case1" aria-pressed="false">Case 1 &middot; the K400&ndash;SSv2 gap never closes</button>
-        </div>
-
-        <div class="matched-panel" id="matched-chart"></div>
       </div>
     </section>
 
-    <!-- <section class="section" id="bibtex">
+    <!-- Deep dive: paper, data, citation -->
+    <section class="section" id="paper">
+      <div class="container is-max-desktop">
+        <span class="act-label has-text-centered" style="text-align:center">5 &mdash; Go deeper</span>
+        <h2 class="title is-3 has-text-centered">In the Paper</h2>
+
+        <div class="key-points">
+          <div class="key-point">
+            <h3>100+ benchmarks, one table</h3>
+            <p>Datasets organized by structural characteristics instead of task or year, each linked to the model families associated with it.</p>
+          </div>
+          <div class="key-point">
+            <h3>Benchmark evidence</h3>
+            <p>Results from two-stream networks and 3D CNNs to transformers and video foundation models, across recognition, detection, retrieval, localization and QA.</p>
+          </div>
+          <div class="key-point">
+            <h3>A roadmap</h3>
+            <p>Where benchmarks are heading, and practical guidance for dataset construction and model selection.</p>
+          </div>
+        </div>
+
+        <details class="more-detail is-abstract">
+          <summary>Read the abstract</summary>
+          <div class="content has-text-justified">
+            <p>
+              Video understanding has evolved rapidly over the past two decades,
+              driven by increasingly diverse benchmarks, advances in learning
+              paradigms, and the development of more powerful model
+              architectures. Existing surveys typically organize the literature
+              by tasks, benchmark datasets, or architectural families,
+              providing comprehensive overviews of methods but offering limited
+              insight into how benchmark characteristics influence the
+              evolution of video understanding systems. This survey presents a
+              <em>dataset-centric perspective</em> that systematically examines
+              the relationships between benchmark characteristics, learning
+              requirements, representational biases, and architectural
+              development. We organize representative datasets according to key
+              structural properties, including motion complexity, temporal
+              span, compositional structure, relational interactions, and
+              multimodal richness, and analyze how these properties are
+              associated with the emergence of major architectural paradigms,
+              ranging from two-stream networks and three-dimensional
+              convolutional neural networks to transformers, graph-based
+              methods, and multimodal foundation models. Beyond summarizing
+              existing literature, we synthesize recurring design principles,
+              discuss the strengths and limitations of current datasets and
+              models, and highlight how benchmark evolution has influenced
+              representation learning and model design across diverse video
+              understanding tasks. We further identify open research challenges
+              and provide practical guidance for dataset construction, model
+              selection, and the development of next-generation video
+              understanding systems. By integrating benchmark analysis,
+              architectural evolution, and future research directions within a
+              unified framework, this survey offers a comprehensive reference
+              for researchers and practitioners working on video understanding.
+            </p>
+          </div>
+        </details>
+
+        <div class="resource-row">
+          <a class="resource" href="https://arxiv.org/abs/2509.09151" target="_blank" rel="noopener">
+            <span class="icon"><i class="fas fa-file-alt"></i></span>
+            <div>
+              <strong>Paper (arXiv:2509.09151)</strong>
+              <p>Preprint. Accepted at <em>Artificial Intelligence Review</em>; the journal link will be added once it is published.</p>
+            </div>
+          </a>
+          <a class="resource" href="static/coding_files.zip" download>
+            <span class="icon"><i class="fas fa-table"></i></span>
+            <div>
+              <strong>Coding sheet (.zip)</strong>
+              <p>The per-dimension annotations behind the scores above, as CSV files.</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section hero is-light" id="bibtex">
       <div class="container is-max-desktop">
         <div class="bibtex-header">
           <h2 class="title is-3">BibTeX</h2>
@@ -480,16 +575,18 @@
           </button>
         </div>
         <p class="section-note">
-          Please use the following BibTeX entry to cite our work if you find it useful in your research.
+          The journal version in <em>Artificial Intelligence Review</em> is
+          in press. Until it has a DOI, please cite the arXiv preprint.
         </p>
-        <pre><code id="bibtex-code">@article{wang2026video,
+        <pre><code id="bibtex-code">@article{wang2025dataset,
   title={A Dataset-Centric Survey of Video Understanding: Benchmark Characteristics, Architectural Evolution, and Future Directions},
   author={Wang, Lei and Li, Syuan-Hao and Koniusz, Piotr and Gao, Yongsheng},
   journal={arXiv preprint arXiv:2509.09151},
-  year={2026}
+  year={2025},
+  note={Accepted at Artificial Intelligence Review}
 }</code></pre>
       </div>
-    </section> -->
+    </section>
   </main>
 
   <footer class="footer">
