@@ -56,6 +56,8 @@
   <script defer src="static/js/bulma-carousel.min.js"></script>
   <script defer src="static/js/bulma-slider.min.js"></script>
   <script defer src="static/js/index.js"></script>
+  <script defer src="static/js/survey-data.js"></script>
+  <script defer src="static/js/atlas.js"></script>
 
   <script type="application/ld+json">
   {
@@ -71,7 +73,7 @@
       {"@type": "Person", "name": "Yongsheng Gao", "url": "https://experts.griffith.edu.au/19112-yongsheng-gao", "affiliation": {"@type": "Organization", "name": "Griffith University"}}
     ],
     "keywords": ["video understanding", "benchmark datasets", "dataset-centric analysis", "spatiotemporal learning", "multimodal learning", "foundation models"],
-    "abstract": "Video understanding has evolved rapidly over the past two decades, driven by increasingly diverse benchmarks, advances in learning paradigms, and more powerful model architectures. This survey presents a dataset-centric perspective that systematically examines the relationships between benchmark characteristics, learning requirements, representational biases, and architectural development.",
+    "abstract": "Video understanding has evolved rapidly over the past two decades, accompanied by increasingly diverse benchmarks, advances in learning paradigms, and more powerful model architectures. This survey presents a dataset-centric perspective that systematically examines the relationships between benchmark characteristics, learning requirements, representational biases, and architectural development.",
     "isAccessibleForFree": true
   }
   </script>
@@ -184,11 +186,11 @@
           <span class="act-label">TL;DR</span>
           <p>
             What a video model learns to look at depends on the dataset it was
-            trained on. We use that observation to explain two decades of
+            trained on. We use that observation to read two decades of
             video understanding: <strong>benchmarks define what a model has to learn,
-            and architectures evolved to meet it</strong>. Earlier surveys list
-            the tasks and the models; this one explains how the datasets
-            connect them.
+            and architectures have changed alongside them</strong>. Earlier
+            surveys list the tasks and the models; this one relates the two
+            through the datasets, as associations rather than proof of cause.
           </p>
         </div>
       </div>
@@ -325,12 +327,15 @@
         <h2 class="title is-3 has-text-centered">The Same Pattern Shows Up in Accuracy</h2>
         <p class="section-note has-text-centered">
           How well a model scores depends on what the benchmark asks for, not
-          only on how strong the model is. Two views of the published numbers:
+          only on how strong the model is. Three matched comparisons from the
+          paper, each holding one group of factors roughly constant. They are
+          associations, not controlled experiments.
         </p>
 
         <div class="matched-tabs" id="matched-tabs" role="group" aria-label="Accuracy comparisons">
           <button type="button" class="chip is-active" data-case="case3" aria-pressed="true">One model, three benchmarks</button>
           <button type="button" class="chip" data-case="case1" aria-pressed="false">Six models, the same two benchmarks</button>
+          <button type="button" class="chip" data-case="case2" aria-pressed="false">One benchmark, four pretraining regimes</button>
         </div>
 
         <div class="matched-panel" id="matched-chart"></div>
@@ -344,7 +349,8 @@
         <h2 class="title is-3 has-text-centered">The Idea: Benchmarks Set the Learning Requirements</h2>
         <p class="section-note has-text-centered">
           We read datasets as descriptions of what a model must learn, rather
-          than only as evaluation resources. The whole survey follows one chain:
+          than only as evaluation resources. The survey uses one framework
+          as its lens:
         </p>
 
         <div class="key-points is-chain">
@@ -354,18 +360,19 @@
           </div>
           <div class="key-point">
             <h3>Learning requirements</h3>
-            <p>What a model has to capture to succeed: motion, long-range order, relations, language alignment.</p>
+            <p>What a model has to capture: motion, temporal reasoning, composition, relations, multimodal integration.</p>
           </div>
           <div class="key-point">
-            <h3>Architectural evolution</h3>
-            <p>The model families that became effective at meeting those requirements.</p>
+            <h3>Model capabilities</h3>
+            <p>What model families can do, examined against those requirements.</p>
           </div>
         </div>
 
         <p class="section-note has-text-centered idea-caveat">
-          Datasets are not the only driver. Compute, optimization and
-          large-scale pretraining matter as well. Benchmarks define what has
-          to be learned; architectures supply better ways to learn it.
+          Benchmarks are not the only factor. Compute, optimization,
+          large-scale pretraining and model scaling matter as well, so the
+          framework organizes historical associations and does not claim that
+          benchmark characteristics cause architectural change.
         </p>
       </div>
     </section>
@@ -374,31 +381,15 @@
       <div class="container is-max-widescreen">
         <h2 class="title is-3 has-text-centered">Five Dimensions That Describe a Benchmark</h2>
         <p class="section-note has-text-centered">
-          Motion complexity, temporal span, compositional structure, relational
-          interactions and multimodal richness. They coexist in one dataset
-          and together decide what it demands. Pick a benchmark to see how it
-          scores on each.
+          Motion, temporal reasoning, composition, relations and multimodal
+          richness. None of them is a single difficulty score. Four
+          well-known benchmarks, read along them:
         </p>
 
-        <div class="chip-bar" id="taxonomy-chips" role="group" aria-label="Anchor datasets"></div>
-
-        <div class="explorer-grid">
-          <div class="radar-panel">
-            <div id="taxonomy-radar"></div>
-            <p class="radar-scale-note">
-              Scores are a 0&ndash;4 summary of our annotations for each
-              dimension (see the coding sheet). Read them as qualitative indicators for comparing
-              datasets, not as exact measurements.
-            </p>
-          </div>
-
-          <div>
-            <h3 class="dataset-name" id="taxonomy-name"></h3>
-            <div class="meta-row" id="taxonomy-meta"></div>
-            <div id="taxonomy-codes"></div>
-            <div class="dataset-note" id="taxonomy-note"></div>
-          </div>
-        </div>
+        <div class="profile-grid" id="profile-grid"></div>
+        <p class="profile-source">
+          All 97 benchmarks are <a href="#coevolution">below</a>.
+        </p>
 
         <h3 class="section-kicker">What these dimensions look like in the raw data</h3>
         <div class="figure-grid is-thirds">
@@ -421,9 +412,9 @@
           <figure class="figure-card">
             <img src="static/images/paper/fig4c_charadesego.jpg" alt="Charades-Ego paired third-person and egocentric clips of everyday activities" loading="lazy">
             <div class="figure-copy">
-              <span class="figure-tag">Viewpoint</span>
+              <span class="figure-tag">Temporal</span>
               <h3>Paired first- and third-person views</h3>
-              <p>Charades-Ego records overlapping everyday actions from both viewpoints.</p>
+              <p>Charades-Ego combines third-person and first-person views of overlapping everyday activities.</p>
             </div>
           </figure>
           <figure class="figure-card is-strip">
@@ -431,7 +422,7 @@
             <div class="figure-copy">
               <span class="figure-tag">Compositional</span>
               <h3>Semantic hierarchy</h3>
-              <p>Kinetics-400 groups related actions, such as dribbling, dunking and shooting, under broader concepts.</p>
+              <p>Kinetics-400 groups related actions, such as dribbling, dunking and shooting, under the broader concept of basketball.</p>
             </div>
           </figure>
           <figure class="figure-card is-strip">
@@ -446,19 +437,10 @@
             <img src="static/images/paper/fig4a_mpii.jpg" alt="MPII Cooking 2 third-person static camera frames of a cooking procedure" loading="lazy">
             <div class="figure-copy">
               <span class="figure-tag">Temporal</span>
-              <h3>Long procedural span</h3>
-              <p>MPII Cooking 2: a static third-person camera watching a long, structured cooking procedure.</p>
+              <h3>Structured cooking procedures</h3>
+              <p>MPII Cooking 2: third-person recordings from a static view of structured cooking procedures.</p>
             </div>
           </figure>
-        </div>
-
-        <h3 class="section-kicker">Why a single label is not enough</h3>
-        <div class="takeaway-box">
-          WebVid-10M and Ego4D are both &ldquo;video + text&rdquo; datasets.
-          WebVid pairs each clip with a loosely matching web caption. Ego4D
-          provides dense narrations grounded in time. <strong>Having a text modality
-          is not the same as having well-aligned multimodal supervision</strong>, so the two
-          ask very different things of a model.
         </div>
       </div>
     </section>
@@ -468,26 +450,30 @@
         <span class="act-label has-text-centered" style="text-align:center">4 &mdash; Trace it</span>
         <h2 class="title is-3 has-text-centered">Two Decades of Benchmarks and Architectures, Side by Side</h2>
         <p class="section-note has-text-centered">
-          Each benchmark is linked to the architecture families it is
-          associated with<span class="is-wide-only">: datasets above the axis,
-          families below. Hover or tap a benchmark to highlight its
-          links</span>. These are recurring associations, not claims of direct
-          cause.
+          All 97 benchmarks of the paper&rsquo;s dataset table, placed by year
+          and grouped as the table shades them. The model families reported
+          for each one are typed associations, not claims of direct cause.
         </p>
 
-        <div class="timeline-legend">
-          <span><i class="legend-swatch is-introduced"></i> <strong>I</strong>&nbsp;&mdash; family introduced on this benchmark</span>
-          <span><i class="legend-swatch is-evaluated"></i> <strong>E</strong>&nbsp;&mdash; commonly evaluated on it</span>
-          <span><i class="legend-swatch is-retrospective"></i> <strong>R</strong>&nbsp;&mdash; associated retrospectively</span>
+        <div class="atlas-tabs" id="atlas-tabs" role="tablist" aria-label="How to read the map">
+          <button type="button" role="tab" data-mode="stage">Four stages</button>
+          <button type="button" role="tab" data-mode="arch">By architecture</button>
+          <button type="button" role="tab" data-mode="structure">By structure</button>
         </div>
+        <div class="atlas-options" id="atlas-options"></div>
 
-        <div class="timeline-scroll">
-          <div id="coevolution-timeline"></div>
+        <div class="atlas-scroll" id="atlas-scroll">
+          <div class="atlas-wrap" id="atlas"></div>
         </div>
+        <p class="atlas-hint">
+          <span class="is-narrow-only">Swipe sideways to move through the years. </span>Tap
+          a dot to read its row. Two-tone dots span two groups.
+        </p>
 
-        <div class="timeline-detail" id="timeline-detail"></div>
-
-        <ol class="timeline-list" id="timeline-list"></ol>
+        <div class="atlas-below">
+          <div class="atlas-panel" id="atlas-panel" aria-live="polite"></div>
+          <div class="atlas-detail" id="atlas-detail" aria-live="polite"></div>
+        </div>
       </div>
     </section>
 
@@ -499,16 +485,16 @@
 
         <div class="key-points">
           <div class="key-point">
-            <h3>100+ benchmarks, one table</h3>
-            <p>Datasets organized by structural characteristics instead of task or year, each linked to the model families associated with it.</p>
+            <h3>97 benchmarks, 15 coded properties</h3>
+            <p>Each benchmark is coded on five structural dimensions with a published rubric. Associated model families are reported separately, with their type and evidence.</p>
           </div>
           <div class="key-point">
             <h3>Benchmark evidence</h3>
-            <p>Results from two-stream networks and 3D CNNs to transformers and video foundation models, across recognition, detection, retrieval, localization and QA.</p>
+            <p>Reported results from two-stream networks and 3D CNNs to transformers and video foundation models, with the configuration behind every number and three matched comparisons.</p>
           </div>
           <div class="key-point">
             <h3>A roadmap</h3>
-            <p>Where benchmarks are heading, and practical guidance for dataset construction and model selection.</p>
+            <p>Where benchmarks are heading, the limits of the framework, and what dataset quality, bias and contamination mean for evaluation.</p>
           </div>
         </div>
 
@@ -517,7 +503,7 @@
           <div class="content has-text-justified">
             <p>
               Video understanding has evolved rapidly over the past two decades,
-              driven by increasingly diverse benchmarks, advances in learning
+              accompanied by increasingly diverse benchmarks, advances in learning
               paradigms, and the development of more powerful model
               architectures. Existing surveys typically organize the literature
               by tasks, benchmark datasets, or architectural families,
@@ -537,8 +523,8 @@
               methods, and multimodal foundation models. Beyond summarizing
               existing literature, we synthesize recurring design principles,
               discuss the strengths and limitations of current datasets and
-              models, and highlight how benchmark evolution has influenced
-              representation learning and model design across diverse video
+              models, and highlight how benchmark evolution has been closely
+              associated with representation learning and model design across diverse video
               understanding tasks. We further identify open research challenges
               and provide practical guidance for dataset construction, model
               selection, and the development of next-generation video
@@ -562,7 +548,7 @@
             <span class="icon"><i class="fas fa-table"></i></span>
             <div>
               <strong>Coding sheet (.zip)</strong>
-              <p>The per-dimension annotations behind the scores above, as CSV files.</p>
+              <p>The structural coding records as CSV: per-dataset sub-variable labels, the two coders&rsquo; independent assignments and the consensus labels.</p>
             </div>
           </a>
         </div>
@@ -578,14 +564,11 @@
             <span class="copy-text">Copy</span>
           </button>
         </div>
-        <pre><code id="bibtex-code">@misc{wang2026videounderstandingdesigndatasets,
-      title={Video Understanding by Design: How Datasets Shape Video Models}, 
-      author={Lei Wang and Syuan-Hao Li and Piotr Koniusz and Yongsheng Gao},
-      year={2026},
-      eprint={2509.09151},
-      archivePrefix={arXiv},
-      primaryClass={cs.CV},
-      url={https://arxiv.org/abs/2509.09151}, 
+        <pre><code id="bibtex-code">@article{wang2025video,
+  title={Video Understanding by Design: How Datasets Shape Video Models},
+  author={Wang, Lei and Li, Syuan-Hao and Koniusz, Piotr and Gao, Yongsheng},
+  journal={arXiv preprint arXiv:2509.09151},
+  year={2025}
 }</code></pre>
       </div>
     </section>
