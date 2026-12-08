@@ -171,10 +171,10 @@ const matchedCases = {
         lead: 'V-JEPA 2 reports all three in a single publication under a frozen encoder with an attentive probe, so the representation itself is held fixed and only the benchmark changes.',
         rows: [
             { label: 'Diving48', code: 'high motion magnitude, fine-grained', value: 90.2, tone: 'high' },
-            { label: 'Kinetics-400', code: 'no fine-grained dependence, local horizon', value: 87.3, tone: 'mid' },
+            { label: 'Kinetics-400', code: 'medium magnitude, no fine-grained dependence', value: 87.3, tone: 'mid' },
             { label: 'Something-Something V2', code: 'low magnitude, object-centric, object-object relations', value: 77.3, tone: 'low' }
         ],
-        takeaway: '<strong>Motion magnitude does not order difficulty</strong>, and neither does fine-grained dependence alone: Diving48 has both and is the highest of the three. Difficulty tracks the object-centric and relational variables, which is why the paper codes them separately.',
+        takeaway: '<strong>Difficulty does not increase with motion magnitude</strong>: the benchmark with the lowest magnitude is the hardest of the three. Fine-grained dependence alone does not order it either, since Diving48 has it and scores highest. Difficulty tracks the object-centric and relational variables, which is why the paper codes them separately.',
         confound: 'Frame and view counts differ per benchmark: 32 frames and 4 &times; 3 views on Diving48, 16 frames and 8 &times; 3 on Kinetics-400, 16 frames and 2 &times; 3 on Something-Something V2.'
     },
     case1: {
