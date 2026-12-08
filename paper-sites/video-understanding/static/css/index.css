@@ -1888,3 +1888,230 @@ a.resource:hover {
     transform: translateX(50%);
   }
 }
+
+/* Citation block wraps instead of scrolling sideways ------------------- */
+
+#bibtex pre,
+#bibtex pre code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Timeline as a list (narrow screens only) ----------------------------- */
+
+.timeline-list {
+  display: none;
+  list-style: none;
+  margin: 1.5rem 0 0 0.4rem;
+  padding: 0;
+  border-left: 2px solid var(--border-color);
+}
+
+.timeline-list li {
+  position: relative;
+  padding: 0 0 1.4rem 1.1rem;
+}
+
+.timeline-list li:last-child {
+  padding-bottom: 0;
+}
+
+.timeline-list li::before {
+  content: "";
+  position: absolute;
+  top: 0.3rem;
+  left: -7px;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--primary-color);
+  border-radius: 50%;
+  background: var(--background-primary);
+}
+
+.timeline-list-year {
+  color: var(--accent-color);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.timeline-list h4 {
+  margin: 0.1rem 0 0.4rem;
+  color: var(--text-primary);
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.timeline-list p {
+  margin: 0 0 0.35rem;
+  color: var(--text-secondary);
+  font-size: 0.93rem;
+  line-height: 1.6;
+}
+
+.timeline-list-assoc {
+  color: var(--text-primary) !important;
+  font-weight: 600;
+}
+
+/* Phone layout --------------------------------------------------------- */
+
+@media screen and (max-width: 768px) {
+  .is-wide-only {
+    display: none;
+  }
+
+  /* Header links: an even two-by-two block of pills. */
+  .publication-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+    max-width: 21rem;
+    margin: 0 auto;
+  }
+
+  .publication-links .link-block {
+    display: block;
+    margin: 0;
+  }
+
+  .publication-links .button {
+    width: 100%;
+    margin: 0 !important;
+    padding: 0 0.75rem !important;
+    justify-content: center;
+  }
+
+  /* Attention maps stay side by side so the trend reads at a glance. */
+  .bias-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .bias-grid.is-four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .block-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .gif-card .gif-copy {
+    padding: 0.4rem 0.5rem;
+  }
+
+  .gif-card h3,
+  .bias-grid .gif-card h3 {
+    margin: 0;
+    font-size: 0.68rem;
+    line-height: 1.25;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .gif-card:hover {
+    transform: none;
+  }
+
+  .more-detail > :not(summary) {
+    padding: 0.6rem;
+  }
+
+  /* Playground: A and B remain next to each other, block by block. */
+  .playground-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+
+  .compare-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .block-grid.compact {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.35rem;
+  }
+
+  .compare-title {
+    min-height: 3.6em;
+    margin-bottom: 0.5rem;
+    font-size: 0.8rem;
+    line-height: 1.2;
+  }
+
+  /* Accuracy bars: label and value on one line, full-width bar below. */
+  .matched-panel {
+    padding: 1.1rem;
+  }
+
+  .bar-chart {
+    gap: 1rem;
+  }
+
+  .bar-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "label value" "track track";
+    gap: 0.35rem 0.75rem;
+    align-items: end;
+  }
+
+  .bar-label { grid-area: label; }
+  .bar-value { grid-area: value; }
+  .bar-track { grid-area: track; }
+
+  .bar-value em {
+    display: inline;
+    margin-left: 0.4rem;
+  }
+
+  .bar-fill {
+    height: 14px;
+  }
+
+  /* Raw-data figures: one swipeable row. */
+  .figure-grid.is-thirds {
+    display: flex;
+    gap: 0.75rem;
+    margin: 0 -1.5rem;
+    padding: 0.25rem 1.5rem 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 1.5rem;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .figure-grid.is-thirds .figure-card {
+    flex: 0 0 82%;
+    scroll-snap-align: start;
+  }
+
+  .figure-grid.is-thirds .figure-card:hover {
+    transform: none;
+  }
+
+  .figure-grid.is-thirds .figure-card img,
+  .figure-card.is-strip img {
+    aspect-ratio: 1.9;
+  }
+
+  /* Timeline: the chart is replaced by the list. */
+  .timeline-scroll,
+  .timeline-detail {
+    display: none;
+  }
+
+  .timeline-list {
+    display: block;
+  }
+
+  .timeline-legend {
+    display: none;
+  }
+
+  #bibtex pre {
+    padding: 1rem !important;
+    font-size: 0.78rem !important;
+  }
+}

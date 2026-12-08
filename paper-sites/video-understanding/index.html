@@ -245,7 +245,7 @@
         </details>
 
         <h3 class="section-kicker" id="timesformer-focus">TimeSformer</h3>
-        <div class="bias-grid">
+        <div class="bias-grid is-four">
           <div class="gif-card is-source">
             <img src="static/images/gifs/original/pour.gif" alt="Pour video original sampled frames" loading="lazy">
             <div class="gif-copy">
@@ -468,9 +468,11 @@
         <span class="act-label has-text-centered" style="text-align:center">4 &mdash; Trace it</span>
         <h2 class="title is-3 has-text-centered">Two Decades of Benchmarks and Architectures, Side by Side</h2>
         <p class="section-note has-text-centered">
-          Datasets above the axis, architecture families below. Hover or tap a
-          benchmark to see which families it is associated with. These are
-          recurring associations, not claims of direct cause.
+          Each benchmark is linked to the architecture families it is
+          associated with<span class="is-wide-only">: datasets above the axis,
+          families below. Hover or tap a benchmark to highlight its
+          links</span>. These are recurring associations, not claims of direct
+          cause.
         </p>
 
         <div class="timeline-legend">
@@ -484,6 +486,8 @@
         </div>
 
         <div class="timeline-detail" id="timeline-detail"></div>
+
+        <ol class="timeline-list" id="timeline-list"></ol>
       </div>
     </section>
 
@@ -574,16 +578,14 @@
             <span class="copy-text">Copy</span>
           </button>
         </div>
-        <p class="section-note">
-          The journal version in <em>Artificial Intelligence Review</em> is
-          in press. Until it has a DOI, please cite the arXiv preprint.
-        </p>
-        <pre><code id="bibtex-code">@article{wang2025dataset,
-  title={A Dataset-Centric Survey of Video Understanding: Benchmark Characteristics, Architectural Evolution, and Future Directions},
-  author={Wang, Lei and Li, Syuan-Hao and Koniusz, Piotr and Gao, Yongsheng},
-  journal={arXiv preprint arXiv:2509.09151},
-  year={2025},
-  note={Accepted at Artificial Intelligence Review}
+        <pre><code id="bibtex-code">@misc{wang2026videounderstandingdesigndatasets,
+      title={Video Understanding by Design: How Datasets Shape Video Models}, 
+      author={Lei Wang and Syuan-Hao Li and Piotr Koniusz and Yongsheng Gao},
+      year={2026},
+      eprint={2509.09151},
+      archivePrefix={arXiv},
+      primaryClass={cs.CV},
+      url={https://arxiv.org/abs/2509.09151}, 
 }</code></pre>
       </div>
     </section>

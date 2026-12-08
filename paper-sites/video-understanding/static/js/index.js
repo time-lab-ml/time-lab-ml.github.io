@@ -513,6 +513,24 @@ function setupTimeline() {
     host.appendChild(svg);
     const initial = timelineBenchmarks.find(bench => bench.show);
     if (initial) initial.show();
+
+    // Narrow screens cannot show the chart legibly, so the same data is also
+    // written out as a vertical list; CSS picks which one is visible.
+    const list = document.getElementById('timeline-list');
+    if (list) {
+        const typeLabel = { I: 'Introduced', E: 'Commonly evaluated', R: 'Retrospective' };
+        timelineBenchmarks.forEach(bench => {
+            const families = bench.families
+                .map(id => timelineFamilies.find(family => family.id === id).label)
+                .join(', ');
+            const item = document.createElement('li');
+            item.innerHTML = `<span class="timeline-list-year">${bench.year}</span>
+              <h4>${bench.name}</h4>
+              <p class="timeline-list-assoc"><span class="assoc-tag ${associationClass[bench.type]}">${typeLabel[bench.type]}</span> ${families}</p>
+              <p>${bench.note}</p>`;
+            list.appendChild(item);
+        });
+    }
 }
 
 /* Accuracy comparisons. Values as reported in the paper's Table 3. */
