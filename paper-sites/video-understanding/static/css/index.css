@@ -1891,10 +1891,24 @@ a.resource:hover {
 
 /* Citation block wraps instead of scrolling sideways ------------------- */
 
-#bibtex pre,
+#bibtex pre {
+  max-width: 100%;
+  overflow-x: auto;
+  white-space: pre;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  /* Edge shadows appear only on the side that still has hidden text. */
+  background:
+    linear-gradient(to right, var(--background-accent) 40%, transparent) left center / 2.5rem 100% no-repeat local,
+    linear-gradient(to left, var(--background-accent) 40%, transparent) right center / 2.5rem 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, rgb(15 23 42 / 0.22), transparent) left center / 0.9rem 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, rgb(15 23 42 / 0.22), transparent) right center / 0.9rem 100% no-repeat scroll,
+    var(--background-accent) !important;
+}
+
 #bibtex pre code {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
+  background: transparent !important;
+  white-space: pre;
 }
 
 /* Timeline as a list (narrow screens only) ----------------------------- */
@@ -2114,4 +2128,11 @@ a.resource:hover {
     padding: 1rem !important;
     font-size: 0.78rem !important;
   }
+}
+
+/* A centred container inside a flex-column band shrink-wraps its content, so
+   wide content (code, the timeline chart) pushed it past the viewport. */
+.section.hero > .container {
+  width: 100%;
+  min-width: 0;
 }
